@@ -5,7 +5,15 @@ import { createInertiaApp } from '@inertiajs/react';
 import { resolvePageComponent } from 'laravel-vite-plugin/inertia-helpers';
 import { createRoot } from 'react-dom/client';
 
+import ReactDOM from 'react-dom/client';
+import RTPayCheckout from './components/RTPayCheckout';
+
 const appName = import.meta.env.VITE_APP_NAME || 'Laravel';
+
+const rootEl = document.getElementById('rtpay-checkout');
+if (rootEl) {
+  ReactDOM.createRoot(rootEl).render(<RTPayCheckout />);
+}
 
 createInertiaApp({
     title: (title) => `${title} - ${appName}`,
